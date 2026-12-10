@@ -405,8 +405,7 @@ Changes whose new text equals an earlier version of the same file (labelled as a
 
 ## What an AI model did
 
-This repository was built on 2026-10-29 in **Claude Code**, Anthropic's coding tool, by the model **Claude Opus 5.5**
-(model id `claude-opus-5-5`), working from a brief by the user at Lexifina: a private "git for law" repository for
+This repository was built on 2026-10-29 by an AI model, working from a brief by the user at Lexifina: a private "git for law" repository for
 Ontario to the same standard as Lexifina's other corpora.
 
 The model researched the source (e-Laws' pages and the JSON interface behind them, the shape of their HTML
