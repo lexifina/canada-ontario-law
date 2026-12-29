@@ -21,8 +21,8 @@ Since 2026-11-05 the other statutes on e-Laws are appended to this history, a ba
 | --- | --- |
 | What did s. 38 of the Highway Traffic Act say on 1 January 2008? | `python tools/in_force_on.py 2008-01-01 90h08 38` |
 | The whole Residential Tenancies Act as it stood on 1 January 2020 | `python tools/in_force_on.py 2020-01-01 06r17` |
-| Which law wrote each line of s. 41 of the Highway Traffic Act? | `git blame 90h08/s-041.md` |
-| Every change to s. 15 of the Employment Standards Act, with the law and the day | `git log --follow 00e41/s-015.md` |
+| Which law wrote each line of s. 41 of the Highway Traffic Act? | `git blame act/1990/90h08/s-041.md` |
+| Every change to s. 15 of the Employment Standards Act, with the law and the day | `git log --follow act/2000/00e41/s-015.md` |
 | Everything one law changed on one day | `git show --stat so/2009-c5/2009-10-03` |
 | What changed in the Highway Traffic Act on one day | `git show --stat 90h08/2009-10-03` |
 | The amending laws with all their dates | [`laws.csv`](laws.csv) |
@@ -83,9 +83,9 @@ results are in [`REPRODUCE.md`](REPRODUCE.md).
 
 ## Files
 
-Each act is a folder named by its e-Laws identifier: `90h08/` (Highway Traffic Act), `06r17/` (Residential Tenancies
-Act, 2006), `00e41/` (Employment Standards Act, 2000), `06l21/` (Legislation Act, 2006). Each section is one file, named
-by its number with the whole part padded to three digits: `90h08/s-038.md` is section 38, `90h08/s-041.0.1.md` section
+Each act is a folder named by its e-Laws identifier: `act/1990/90h08/` (Highway Traffic Act), `act/2006/06r17/` (Residential Tenancies
+Act, 2006), `act/2000/00e41/` (Employment Standards Act, 2000), `act/2006/06l21/` (Legislation Act, 2006). Each section is one file, named
+by its number with the whole part padded to three digits: `act/1990/90h08/s-038.md` is section 38, `act/1990/90h08/s-041.0.1.md` section
 41.0.1. Inside a file, the Part and headings that begin with the section are `##` to `####` lines, the headnote is a
 `#####` line, and every other paragraph is one line as printed, with its citations. `intro.md` holds the short title
 and the chapter; `schedule.md` or `schedule-<n>.md` each schedule (one line per row of a table). A repealed section

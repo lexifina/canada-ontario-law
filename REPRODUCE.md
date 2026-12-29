@@ -36,10 +36,10 @@ typed in, summarised or rewritten. The pages of e-Laws are drawn in the browser 
 
 | Act | Title | Folder | Versions | In force from | Files today |
 | --- | --- | --- | ---: | --- | ---: |
-| 90h08 | Highway Traffic Act | `90h08/` | 141 | 2004-01-01 to 2026-07-01 | 395 |
-| 06r17 | Residential Tenancies Act, 2006 | `06r17/` | 53 | 2006-06-22 to 2026-09-21 | 310 |
-| 00e41 | Employment Standards Act, 2000 | `00e41/` | 84 | 2002-11-26 to 2026-01-01 | 260 |
-| 06l21 | Legislation Act, 2006 | `06l21/` | 15 | 2006-10-19 to 2025-12-11 | 108 |
+| 90h08 | Highway Traffic Act | `act/1990/90h08/` | 141 | 2004-01-01 to 2026-07-01 | 395 |
+| 06r17 | Residential Tenancies Act, 2006 | `act/2006/06r17/` | 53 | 2006-06-22 to 2026-09-21 | 310 |
+| 00e41 | Employment Standards Act, 2000 | `act/2000/00e41/` | 84 | 2002-11-26 to 2026-01-01 | 260 |
+| 06l21 | Legislation Act, 2006 | `act/2006/06l21/` | 15 | 2006-10-19 to 2025-12-11 | 108 |
 
 The data was retrieved on 2026-10-28. e-Laws offers no bulk download of past versions.
 
@@ -52,9 +52,9 @@ The data was retrieved on 2026-10-28. e-Laws offers no bulk download of past ver
    compared the letters and digits of the whole act with those of the raw version, read by a separate minimal
    extractor that does not use the build's parser. Result: `293 versions checked (82236 files), 0 mismatches; letters and digits of every version (118582957 characters) against the raw source, 0 mismatches`.
 3. `python -X utf8 scripts/canada-ontario-law/test_repo.py --record` ran the functional smoke test (6 of 6 passed):
-   - pass: blame names a law: 90h08/s-041.md lines by S.O. 2007, c. 13, S.O. 2009, c. 5, S.O. 2015, c. 14, S.O. 2019, c. 8, S.O. 2024, c. 21, S.O. 2024, c. 9, e-Laws (King's Printer for Ontario)
-   - pass: text before and after an amendment: 90h08/s-041.md 2009-04-22 != 2009-04-23; 00e41/s-015.md 2021-12-01 != 2021-12-02; 06r17/s-053.md 2026-09-20 != 2026-09-21
-   - pass: log --follow in date order: 90h08/s-041.md 10 commits; 00e41/s-015.md 20 commits; 06r17/s-053.md 3 commits
+   - pass: blame names a law: act/1990/90h08/s-041.md lines by S.O. 2007, c. 13, S.O. 2009, c. 5, S.O. 2015, c. 14, S.O. 2019, c. 8, S.O. 2024, c. 21, S.O. 2024, c. 9, e-Laws (King's Printer for Ontario)
+   - pass: text before and after an amendment: act/1990/90h08/s-041.md 2009-04-22 != 2009-04-23; act/2000/00e41/s-015.md 2021-12-01 != 2021-12-02; act/2006/06r17/s-053.md 2026-09-20 != 2026-09-21
+   - pass: log --follow in date order: act/1990/90h08/s-041.md 10 commits; act/2000/00e41/s-015.md 20 commits; act/2006/06r17/s-053.md 3 commits
    - pass: tags resolve, In-force on every commit: 529 tags resolve; all 357 commits carry In-force
    - pass: only the documentation commit is by Lexifina: only the documentation commit 23e49a77da is by Lexifina; 120 distinct authors
    - pass: README commands run: 9 README commands ran and printed output
@@ -78,8 +78,8 @@ Everything below is done by `tools/build.py`, deterministically.
   headnote of a section not yet in force, the headnote directly before a shaded section goes with it. The publisher's
   notice "Disclaimer: This consolidation is not an official copy ..." (two versions of the Employment Standards Act,
   2000, in 2021) and the table of contents are left out too.
-- **Files.** Each act is a folder named by its e-Laws identifier (`90h08/`). Each section is one file, named by its
-  number with the whole part padded to three digits: `90h08/s-041.0.1.md`; a group printed as one ("247.-260.
+- **Files.** Each act is a folder named by its e-Laws identifier (`act/1990/90h08/`). Each section is one file, named by its
+  number with the whole part padded to three digits: `act/1990/90h08/s-041.0.1.md`; a group printed as one ("247.-260.
   Omitted") is `s-247-260.md`; where the act numbers two sections the same (the Highway Traffic Act's two sections 206
   in 2020-2021), the second is `s-206-b.md`. The headings that begin with a section are `##` (Part), `###`/`####`
   (headings) and `#####` (the headnote) lines; every other paragraph is one line, as printed, with the citations that

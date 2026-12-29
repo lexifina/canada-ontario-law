@@ -1151,7 +1151,7 @@
   "in_force_trailer": "In-force",
   "record_to": "2026-09-22",
   "citation": {
-    "file": "([0-9a-z]+)/s-0*([0-9]+(\\.[0-9]+)*)\\.md",
+    "file": "(?:.+/)?([0-9a-z]+)/s-0*([0-9]+(\\.[0-9]+)*)\\.md",
     "cites": "([Ss]ections?|[Ss]ubsections?|ss?\\.) {n}([^0-9.]|\\.[^0-9]|$)"
   },
   "label": "Ontario",
